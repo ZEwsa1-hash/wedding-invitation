@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-bg: #EEEDE8;
+  --color-dark: #2E1700;
+  --color-pink-border: #E5B3B6;
+  --color-burgundy: #7B1C1C;
+  --color-cream: #F5F0E8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--color-bg);
+  --color-dark: var(--color-dark);
+  --color-pink-border: var(--color-pink-border);
+  --color-burgundy: var(--color-burgundy);
+  --color-cream: var(--color-cream);
+  --font-display: var(--font-santa-catarina), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--color-bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-dark);
+  font-family: var(--font-santa-catarina), serif;
+  /* Fixed mobile width */
+  max-width: 390px;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.rotate-text {
+  animation: rotate 12s linear infinite;
 }
